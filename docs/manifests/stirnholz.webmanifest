@@ -1,5 +1,5 @@
 {
-  "id: "/stirnholzbrett-konfigurator/",
+  "id": "/stirnholzbrett-konfigurator/",
   "name": "Stirnholzbrett-Konfigurator",
   "short_name": "Stirnholz",
   "description": "Stirnholzbretter planen und Maße berechnen.",
@@ -7,6 +7,10 @@
   "start_url": "../",
   "scope": "../",
   "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "minimal-ui"
+  ],
   "background_color": "#0f1420",
   "theme_color": "#0f1420",
   "icons": [
@@ -14,5 +18,21 @@
     { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "../icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
     { "src": "../icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+  ],
+  "screenshots": [
+  {
+    "src": "../screenshots/desktop.png",
+    "sizes": "1280x720",
+    "type": "image/png",
+    "form_factor": "wide",
+    "label": "Stirnholzbrett-Konfigurator auf dem Desktop"
+  },
+  {
+    "src": "../screenshots/mobile.png",
+    "sizes": "390x844",
+    "type": "image/png",
+    "form_factor": "narrow",
+    "label": "Stirnholzbrett-Konfigurator auf dem Smartphone"
+  }
+]
 }

@@ -500,6 +500,12 @@ $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?
 let st=null;try{st=localStorage.getItem('theme')}catch(e){}
 setTheme(st||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'),false);
 buildSwatches();update();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('workers/stirnholz.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

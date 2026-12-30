@@ -10,8 +10,9 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
 header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
-#theme{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:50%}
-#theme svg{width:20px;height:20px}
+#theme{display:flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;box-sizing:border-box}
+header>div{min-width:0}
+#theme svg{width:20px;height:20px;flex:none}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .inl{flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
 .ctl button{white-space:nowrap;height:36px;padding:0 12px}

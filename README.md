@@ -4,7 +4,7 @@ Konfigurator für günstige Stirnholz-Schneidebretter aus Leimholz.
 
 ## Verwendung
 
-Du kannst den Konfigurator via [nurtext.github.io/stirnholzbrett-konfigurator/](https://nurtext.github.io/stirnholzbrett-konfigurator/) im Browser aufrufen und auf unterstützten Geräten (wie z.B. iOS oder Android) zum Home Screen hinzufügen und somit auch offline nutzen.
+Du kannst den Konfigurator via [nurtext.github.io/stirnholzbrett-konfigurator](https://nurtext.github.io/stirnholzbrett-konfigurator/) im Browser aufrufen und auf unterstützten Geräten (wie z.B. iOS oder Android) zum Home Screen hinzufügen und somit auch offline nutzen.
 
 Die Web-App läuft vollständig bei dir im Browser und es werden keinerlei Daten erhoben oder gespeichert.  
 
@@ -16,7 +16,7 @@ Die Web-App läuft vollständig bei dir im Browser und es werden keinerlei Daten
 
 Ursprünglich habe ich es zum ersten mal [hier](https://www.youtube.com/watch?v=6Hg84xbgWdo), [hier](https://www.youtube.com/watch?v=_nCP7yg43TQ) und [hier](https://www.youtube.com/watch?v=3VY1W1MkKgo) auf YouTube gesehen.
 
-Den Konfigurator habe ich mir selbst ausgedacht, da ich mir zuvor bereits ausgerechnet hatte, welche Leimholzplatte ich wohl benötigen würde. Ich wollte möglichst wenig Verschnitt haben um eine solche Platte optimal auszunutzen. Zusätzlich fand ich es hilfreich, vorab sehen zu können, wie ein solches Schneidebrett final aussehen würde.
+Die Idee für den Konfigurator kam mir, als ich zuvor ausgerechnet hatte, welche Größe von Leimholzplatte ich wohl benötigen würde. Ich wollte möglichst wenig Verschnitt haben um eine solche Platte optimal auszunutzen. Zusätzlich fand ich es sehr hilfreich, vorab sehen zu können, wie ein solches Schneidebrett final aussehen würde.
 
 ## Hinweis
 

@@ -1,511 +1,521 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stirnholzbrett-Konfigurator - Schneidebrett planen und berechnen</title>
-<meta name="description" content="Kostenloser Online-Konfigurator für Stirnholzbretter: Hölzer kombinieren, Muster planen und Maße berechnen. Open Source, CC BY-NC-SA 4.0.">
-<meta name="robots" content="index, follow">
-<meta name="author" content="Cedric Kastner">
-<meta name="theme-color" content="#0f1420">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Stirnholz">
-<link rel="canonical" href="https://nurtext.github.io/stirnholzbrett-konfigurator/">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="manifest" href="manifests/stirnholz.webmanifest">
-<style>
-:root{color-scheme:dark;--bg:#0f1420;--card:#171e2e;--line:#2a3550;--tx:#e8ecf5;--mut:#8b97b4;--ac:#6ee7c8;--acx:#0f1420;--inp:#0f1522;--btn:#212b42;--on:#1d3a3a;--cv1:#1b2438;--cv2:#0c101a;--ok:#4ade80;--warn:#fbbf24;--bad:#fb7185;--shadow:0 4px 18px rgba(0,0,0,.25)}
-[data-theme=light]{color-scheme:light;--bg:#f3f5fa;--card:#ffffff;--line:#dde3ef;--tx:#1b2236;--mut:#5f6b86;--ac:#0d9488;--acx:#ffffff;--inp:#f7f9fd;--btn:#eaeef7;--on:#d9f3ee;--cv1:#eef2f9;--cv2:#d8e0ee;--ok:#16a34a;--warn:#d97706;--bad:#e11d48;--shadow:0 4px 18px rgba(30,45,90,.08)}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
-#theme{display:flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;box-sizing:border-box}
-header>div{min-width:0}
-#theme svg{width:20px;height:20px;flex:none}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.inl{flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
-.ctl button{white-space:nowrap;height:36px;padding:0 12px}
-.ctl select{height:36px}
-.ctlL{display:flex;flex-direction:column;gap:10px;min-width:220px}
-.ctlL label{white-space:nowrap}
-.ctlR{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ctlR button{white-space:nowrap;height:36px;padding:0 12px}
-header h1{margin:0;font-size:1.3rem}
-header p{margin:4px 0 0;color:var(--mut);font-size:.9rem}
-main{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;padding:16px;max-width:1300px;margin:auto}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-section{min-width:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px;box-shadow:var(--shadow)}
-.card h2{margin:0 0 10px;font-size:1rem;color:var(--ac)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-label{min-width:0;display:flex;flex-direction:column;font-size:.8rem;color:var(--mut);gap:3px}
-input,select,button{font:inherit;max-width:100%;color:var(--tx);background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:7px 8px}
-input:focus,select:focus{outline:1px solid var(--ac)}
-button{cursor:pointer;background:var(--btn)}
-button:hover{border-color:var(--ac)}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
-.row:last-child{border:0}
-.row b{color:var(--tx)}
-.big{font-size:1.15rem;color:var(--ac)}
-.msg{font-size:.85rem;margin-top:8px;padding:8px;border-radius:8px;background:var(--inp);border-left:3px solid var(--mut)}
-.msg.ok{border-color:var(--ok)}.msg.warn{border-color:var(--warn)}.msg.bad{border-color:var(--bad)}
-canvas{width:100%;display:block;border-radius:8px;background:var(--cv2);touch-action:none}
-#c3d{cursor:grab}
-.sw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.sw button{padding:5px 9px;font-size:.8rem;display:flex;align-items:center;gap:6px}
-.sw button.on{border-color:var(--ac);background:var(--on)}
-.sw i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid #0006}
-.chk{flex-direction:row;align-items:center;gap:8px;color:var(--tx);font-size:.85rem}
-.chk input{width:auto}
-input[type=number],input[type=text]{width:100%;min-width:0}
-@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
-small{color:var(--mut)}
-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:18px 16px 28px;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
-footer a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-footer a:hover{color:var(--ac)}
-footer img{display:block}
-footer{line-height:1.2}
-footer>span,footer>a{display:inline-flex;align-items:center;gap:6px}
-footer svg{display:block;flex:none}
-footer a svg{margin:0;transform:translateY(-1px)}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stirnholzbrett-Konfigurator - Schneidebrett planen und berechnen</title>
+    <meta name="description" content="Kostenloser Online-Konfigurator für Stirnholzbretter: Hölzer kombinieren, Muster planen und Maße berechnen. Open Source, CC BY-NC-SA 4.0.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Cedric Kastner">
+    <meta name="theme-color" content="#0f1420">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Stirnholz">
+    <link rel="canonical" href="https://nurtext.github.io/stirnholzbrett-konfigurator/">
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="icons/favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifests/stirnholz.webmanifest">
+    <style>
+        :root{color-scheme:dark;--bg:#0f1420;--card:#171e2e;--line:#2a3550;--tx:#e8ecf5;--mut:#8b97b4;--ac:#6ee7c8;--acx:#0f1420;--inp:#0f1522;--btn:#212b42;--on:#1d3a3a;--cv1:#1b2438;--cv2:#0c101a;--ok:#4ade80;--warn:#fbbf24;--bad:#fb7185;--shadow:0 4px 18px rgba(0,0,0,.25)}
+        [data-theme=light]{color-scheme:light;--bg:#f3f5fa;--card:#ffffff;--line:#dde3ef;--tx:#1b2236;--mut:#5f6b86;--ac:#0d9488;--acx:#ffffff;--inp:#f7f9fd;--btn:#eaeef7;--on:#d9f3ee;--cv1:#eef2f9;--cv2:#d8e0ee;--ok:#16a34a;--warn:#d97706;--bad:#e11d48;--shadow:0 4px 18px rgba(30,45,90,.08)}
+        *{box-sizing:border-box}
+        body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+        header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+        #theme{display:flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;box-sizing:border-box}
+        header>div{min-width:0}
+        #theme svg{width:20px;height:20px;flex:none}
+        .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+        .inl{flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
+        .ctl button{white-space:nowrap;height:36px;padding:0 12px}
+        .ctl select{height:36px}
+        .ctlL{display:flex;flex-direction:column;gap:10px;min-width:220px}
+        .ctlL label{white-space:nowrap}
+        .ctlR{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+        .ctlR button{white-space:nowrap;height:36px;padding:0 12px}
+        header h1{margin:0;font-size:1.3rem}
+        header p{margin:4px 0 0;color:var(--mut);font-size:.9rem}
+        main{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;padding:16px;max-width:1300px;margin:auto}
+        @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+        section{min-width:0}
+        .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px;box-shadow:var(--shadow)}
+        .card h2{margin:0 0 10px;font-size:1rem;color:var(--ac)}
+        .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+        label{min-width:0;display:flex;flex-direction:column;font-size:.8rem;color:var(--mut);gap:3px}
+        input,select,button{font:inherit;max-width:100%;color:var(--tx);background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:7px 8px}
+        input:focus,select:focus{outline:1px solid var(--ac)}
+        button{cursor:pointer;background:var(--btn)}
+        button:hover{border-color:var(--ac)}
+        .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+        .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+        .row:last-child{border:0}
+        .row b{color:var(--tx)}
+        .big{font-size:1.15rem;color:var(--ac)}
+        .msg{font-size:.85rem;margin-top:8px;padding:8px;border-radius:8px;background:var(--inp);border-left:3px solid var(--mut)}
+        .msg.ok{border-color:var(--ok)}.msg.warn{border-color:var(--warn)}.msg.bad{border-color:var(--bad)}
+        canvas{width:100%;display:block;border-radius:8px;background:var(--cv2);touch-action:none}
+        #c3d{cursor:grab}
+        .sw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+        .sw button{padding:5px 9px;font-size:.8rem;display:flex;align-items:center;gap:6px}
+        .sw button.on{border-color:var(--ac);background:var(--on)}
+        .sw i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid #0006}
+        .chk{flex-direction:row;align-items:center;gap:8px;color:var(--tx);font-size:.85rem}
+        .chk input{width:auto}
+        input[type=number],input[type=text]{width:100%;min-width:0}
+        @media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
+        small{color:var(--mut)}
+        footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:18px 16px 28px;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+        footer a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+        footer a:hover{color:var(--ac)}
+        footer img{display:block}
+        footer{line-height:1.2}
+        footer>span,footer>a{display:inline-flex;align-items:center;gap:6px}
+        footer svg{display:block;flex:none}
+        footer a svg{margin:0;transform:translateY(-1px)}
+    </style>
 </head>
 <body>
-<header>
-<div><h1>Stirnholzbrett-Konfigurator</h1>
-<p>Streifen werden quer zur Plattenlänge geschnitten, um 90° gekippt (Stirnholz nach oben) und verleimt. Annahme: Die Fasern der Leimholzplatte laufen entlang der Länge.</p></div>
-<button id="theme" title="Light/Dark umschalten" aria-label="Light/Dark umschalten"></button>
-</header>
-<main>
-<section>
-<div class="card">
-<h2>Leimholzplatte</h2>
-<div class="grid">
-<label>Länge (cm)<input id="L" type="number" step="0.1" value="120"></label>
-<label>Breite (cm) = Brettiefe<input id="B" type="number" step="0.1" value="30"></label>
-<label>Dicke (cm) = Streifenbreite im Brett<input id="D" type="number" step="0.1" value="1.8"></label>
-<label>Streifenbreite (cm) = Brettdicke roh<input id="H" type="number" step="0.1" value="4"></label>
-</div>
-</div>
-<div class="card">
-<h2>Verluste und Vorgaben</h2>
-<div class="grid">
-<label>Sägeverlust pro Schnitt (mm)<input id="K" type="number" step="0.1" value="3"></label>
-<label>Randzugabe je Plattenende (mm)<input id="R" type="number" step="1" value="0"></label>
-<label>Abschliff je Fläche (mm)<input id="A" type="number" step="0.1" value="1"></label>
-<label>Gewünschte Streifenzahl<input id="N" type="number" step="1" min="1" placeholder="leer = Maximum"></label>
-</div>
-<div class="btns">
-<button id="bMax">Maximum nutzen</button>
-<button id="bGold">Goldener Schnitt</button>
-<button id="b43">4:3</button>
-<button id="b32">3:2</button>
-</div>
-</div>
-<div class="card">
-<h2>Ergebnis</h2>
-<div id="res"></div>
-<div id="msgs"></div>
-</div>
-</section>
-<section>
-<div class="card">
-<h2>3D-Ansicht <small>(ziehen = drehen, Mausrad = Zoom)</small></h2>
-<div class="sw" id="sw"></div>
-<canvas id="c3d" width="800" height="520"></canvas>
-<div class="ctl">
-<label class="inl">Fase (mm)<input id="fase" type="number" min="0" step="1" value="0" style="width:72px"></label>
-<label class="inl">Fasenform<select id="fform"><option value="flat">Gerade</option><option value="round" selected>Abgerundet</option></select></label>
-<label class="inl">Eckenradius (mm)<input id="rund" type="number" min="0" step="1" value="0" style="width:72px"></label>
-</div>
-<div class="ctl">
-<label class="inl">Anordnung<select id="mode"><option value="same">Alle gleich</option><option value="alt">Abwechselnd gedreht</option><option value="rnd" selected>Zufällig gedreht</option></select></label>
-<button id="bSeed">Neu würfeln</button>
-<label class="chk"><input type="checkbox" id="spin"> Automatisch drehen</label>
-<button id="vTop">Draufsicht</button>
-<button id="vIso">Isometrisch</button>
-</div>
-</div>
-<div class="card">
-<h2>Zuschnittplan der Platte (Draufsicht)</h2>
-<canvas id="cplan" width="1000" height="200"></canvas>
-</div>
-</section>
-</main>
-<footer>
-<span>Stirnholzbrett-Konfigurator von
+    <header>
+        <div>
+            <h1>Stirnholzbrett-Konfigurator</h1>
+            <p>Streifen werden quer zur Plattenlänge geschnitten, um 90° gekippt (Stirnholz nach oben) und verleimt. Annahme: Die Fasern der Leimholzplatte laufen entlang der Länge.</p>
+        </div>
+        <button id="theme" title="Light/Dark umschalten" aria-label="Light/Dark umschalten"></button>
+    </header>
+    <main>
+        <section>
+            <div class="card">
+                <h2>Leimholzplatte</h2>
+                <div class="grid">
+                    <label>Länge (cm)<input id="L" type="number" step="0.1" value="120"></label>
+                    <label>Breite (cm) = Brettiefe<input id="B" type="number" step="0.1" value="30"></label>
+                    <label>Dicke (cm) = Streifenbreite im Brett<input id="D" type="number" step="0.1" value="1.8"></label>
+                    <label>Streifenbreite (cm) = Brettdicke roh<input id="H" type="number" step="0.1" value="4"></label>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Verluste und Vorgaben</h2>
+                <div class="grid">
+                    <label>Sägeverlust pro Schnitt (mm)<input id="K" type="number" step="0.1" value="3"></label>
+                    <label>Randzugabe je Plattenende (mm)<input id="R" type="number" step="1" value="0"></label>
+                    <label>Abschliff je Fläche (mm)<input id="A" type="number" step="0.1" value="1"></label>
+                    <label>Gewünschte Streifenzahl<input id="N" type="number" step="1" min="1" placeholder="leer = Maximum"></label>
+                </div>
+                <div class="btns">
+                    <button id="bMax">Maximum nutzen</button>
+                    <button id="bGold">Goldener Schnitt</button>
+                    <button id="b43">4:3</button>
+                    <button id="b32">3:2</button>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Ergebnis</h2>
+                <div id="res"></div>
+                <div id="msgs"></div>
+            </div>
+        </section>
+        <section>
+            <div class="card">
+                <h2>3D-Ansicht <small>(ziehen = drehen, Mausrad = Zoom)</small></h2>
+                <div class="sw" id="sw"></div>
+                <canvas id="c3d" width="800" height="520"></canvas>
+                <div class="ctl">
+                    <label class="inl">Fase (mm)<input id="fase" type="number" min="0" step="1" value="0" style="width:72px"></label>
+                    <label class="inl">Fasenform<select id="fform"><option value="flat">Gerade</option><option value="round" selected>Abgerundet</option></select></label>
+                    <label class="inl">Eckenradius (mm)<input id="rund" type="number" min="0" step="1" value="0" style="width:72px"></label>
+                </div>
+                <div class="ctl">
+                    <label class="inl">Anordnung<select id="mode"><option value="same">Alle gleich</option><option value="alt">Abwechselnd gedreht</option><option value="rnd" selected>Zufällig gedreht</option></select></label>
+                    <button id="bSeed">Neu würfeln</button>
+                    <label class="chk"><input type="checkbox" id="spin"> Automatisch drehen</label>
+                    <button id="vTop">Draufsicht</button>
+                    <button id="vIso">Isometrisch</button>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Zuschnittplan der Platte (Draufsicht)</h2>
+                <canvas id="cplan" width="1000" height="200"></canvas>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <span>Stirnholzbrett-Konfigurator von
 <a href="https://www.linkedin.com/in/datenschutz/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-label="LinkedIn" role="img"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Cedric Kastner</a></span>
-<span class="dot">&middot;</span>
-<a href="https://github.com/nurtext/stirnholzbrett-konfigurator" target="_blank" rel="noopener noreferrer">
-<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-Quellcode auf GitHub</a>
-<span class="dot">&middot;</span>
-<span>Lizenziert unter
+        <span class="dot">&middot;</span>
+        <a href="https://github.com/nurtext/stirnholzbrett-konfigurator" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> Quellcode auf GitHub</a>
+        <span class="dot">&middot;</span>
+        <span>Lizenziert unter
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-label="Creative Commons" role="img"><circle cx="12" cy="12" r="10.2"/><path d="M10.2 9.7a2.6 2.6 0 1 0 0 4.6M16.4 9.7a2.6 2.6 0 1 0 0 4.6" stroke-linecap="round"/></svg>
 CC BY-NC-SA 4.0</a></span>
-</footer>
-<script>
-const $=id=>document.getElementById(id);
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const PHI=(1+Math.sqrt(5))/2;
-const fmt=(x,d=2)=>Number(x).toLocaleString('de-DE',{maximumFractionDigits:d});
-const SP={
- 'Eiche':{c:[196,160,106],r:[145,105,60],d:700},
- 'Nussbaum':{c:[102,70,48],r:[55,36,24],d:650},
- 'Kirsche':{c:[192,122,84],r:[135,76,48],d:580},
- 'Ahorn':{c:[234,210,168],r:[196,166,120],d:700},
- 'Buche':{c:[216,172,128],r:[176,126,88],d:720},
- 'Esche':{c:[226,201,152],r:[176,146,98],d:690},
- 'Birke':{c:[237,216,174],r:[205,180,135],d:640},
- 'Akazie':{c:[176,126,72],r:[108,68,34],d:750}
-};
-let sp='Eiche';
-let seed=42;
-let notice=null;
-let view={yaw:-0.7,pitch:0.65,zoom:1};
-let R=null,TEX=null;
+    </footer>
+    <script>
+        const $=id=>document.getElementById(id);
+        const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+        const PHI=(1+Math.sqrt(5))/2;
+        const fmt=(x,d=2)=>Number(x).toLocaleString('de-DE',{maximumFractionDigits:d});
+        const SP={
+         'Eiche':{c:[196,160,106],r:[145,105,60],d:700},
+         'Nussbaum':{c:[102,70,48],r:[55,36,24],d:650},
+         'Kirsche':{c:[192,122,84],r:[135,76,48],d:580},
+         'Ahorn':{c:[234,210,168],r:[196,166,120],d:700},
+         'Buche':{c:[216,172,128],r:[176,126,88],d:720},
+         'Esche':{c:[226,201,152],r:[176,146,98],d:690},
+         'Birke':{c:[237,216,174],r:[205,180,135],d:640},
+         'Akazie':{c:[176,126,72],r:[108,68,34],d:750}
+        };
+        let sp='Eiche';
+        let seed=42;
+        let notice=null;
+        let view={yaw:-0.7,pitch:0.65,zoom:1};
+        let R=null,TEX=null;
 
-function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const rgb=(c,f=1,a=1)=>`rgba(${Math.max(0,Math.min(255,c[0]*f))|0},${Math.max(0,Math.min(255,c[1]*f))|0},${Math.max(0,Math.min(255,c[2]*f))|0},${a})`;
+        function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+        const rgb=(c,f=1,a=1)=>`rgba(${Math.max(0,Math.min(255,c[0]*f))|0},${Math.max(0,Math.min(255,c[1]*f))|0},${Math.max(0,Math.min(255,c[2]*f))|0},${a})`;
 
-function val(id){const v=parseFloat($(id).value);return isNaN(v)?0:v}
+        function val(id){const v=parseFloat($(id).value);return isNaN(v)?0:v}
 
-function compute(){
- const L=val('L'),B=val('B'),D=val('D'),H=val('H');
- const k=val('K')/10,rand=val('R')/10,a=val('A')/10;
- const des=Math.floor(val('N'));
- const Leff=Math.max(0,L-2*rand);
- let nMax=(H>0&&Leff>=H)?Math.floor((Leff+k)/(H+k)+1e-9):0;
- let n=des>0?Math.min(des,nMax):nMax;
- const used=n>0?n*H+(n-1)*k:0;
- const rawW=n*D,rawT=H,rawD=B;
- const fW=Math.max(0,rawW-2*a),fD=Math.max(0,rawD-2*a),fT=Math.max(0,rawT-2*a);
- const ratio=(fW>0&&fD>0)?Math.max(fW,fD)/Math.min(fW,fD):0;
- const nG=D>0?Math.round(B*PHI/D):0;
- const HmaxG=nG>0?(Leff-(nG-1)*k)/nG:0;
- const RT=[['Goldener Schnitt',PHI],['4:3',4/3],['3:2',3/2]].map(([name,q])=>{const m=D>0?Math.max(1,Math.round(B*q/D)):0;return{name,q,n:m,w:m*D,hmax:m>0?(Leff-(m-1)*k)/m:0}});
- const vol=fW*fD*fT;
- return {RT,L,B,D,H,k,rand,a,des,Leff,nMax,n,used,rest:Leff-used,rawW,rawT,rawD,fW,fD,fT,ratio,nG,HmaxG,wG:nG*D,vol,kg:vol*SP[sp].d/1e6};
-}
+        function compute(){
+         const L=val('L'),B=val('B'),D=val('D'),H=val('H');
+         const k=val('K')/10,rand=val('R')/10,a=val('A')/10;
+         const des=Math.floor(val('N'));
+         const Leff=Math.max(0,L-2*rand);
+         let nMax=(H>0&&Leff>=H)?Math.floor((Leff+k)/(H+k)+1e-9):0;
+         let n=des>0?Math.min(des,nMax):nMax;
+         const used=n>0?n*H+(n-1)*k:0;
+         const rawW=n*D,rawT=H,rawD=B;
+         const fW=Math.max(0,rawW-2*a),fD=Math.max(0,rawD-2*a),fT=Math.max(0,rawT-2*a);
+         const ratio=(fW>0&&fD>0)?Math.max(fW,fD)/Math.min(fW,fD):0;
+         const nG=D>0?Math.round(B*PHI/D):0;
+         const HmaxG=nG>0?(Leff-(nG-1)*k)/nG:0;
+         const RT=[['Goldener Schnitt',PHI],['4:3',4/3],['3:2',3/2]].map(([name,q])=>{const m=D>0?Math.max(1,Math.round(B*q/D)):0;return{name,q,n:m,w:m*D,hmax:m>0?(Leff-(m-1)*k)/m:0}});
+         const vol=fW*fD*fT;
+         return {RT,L,B,D,H,k,rand,a,des,Leff,nMax,n,used,rest:Leff-used,rawW,rawT,rawD,fW,fD,fT,ratio,nG,HmaxG,wG:nG*D,vol,kg:vol*SP[sp].d/1e6};
+        }
 
-function row(l,v,cls=''){return `<div class="row"><span>${l}</span><b class="${cls}">${v}</b></div>`}
+        function row(l,v,cls=''){return `<div class="row"><span>${l}</span><b class="${cls}">${v}</b></div>`}
 
-function update(){
- R=compute();
- const r=R;
- let h='';
- h+=row('Streifen aus der Platte (max.)',r.nMax);
- h+=row('Verwendete Streifen',r.n,'big');
- h+=row('Rohmaß Breite × Tiefe × Dicke',`${fmt(r.rawW)} × ${fmt(r.rawD)} × ${fmt(r.rawT)} cm`);
- h+=row('Fertigmaß nach Abschliff',`${fmt(r.fW)} × ${fmt(r.fD)} × ${fmt(r.fT)} cm`,'');
- h+=row('Seitenverhältnis',r.ratio?fmt(r.ratio,3):'–');
- h+=row('Plattenlänge genutzt / Rest',`${fmt(r.used)} / ${fmt(r.rest)} cm`);
- h+=row(`Gewicht (${sp}, ca.)`,`${fmt(r.kg,1)} kg`);
- $('res').innerHTML=h;
- let m='';
- const add=(c,t)=>m+=`<div class="msg ${c}">${t}</div>`;
- if(notice)add('warn',notice);
- if(r.des>r.nMax&&r.nMax>0)add('warn',`Gewünschte Streifenzahl ${r.des} überschreitet das Maximum: Bei ${fmt(r.H)} cm Dicke reichen die Streifen aus der Platte nur für ${r.nMax}.`);
- if(r.n<1) add('bad','Aus dieser Platte lässt sich mit den Vorgaben kein Streifen schneiden.');
- else{
-  if(r.fT<3) add('warn',`Fertige Dicke ${fmt(r.fT)} cm: Für ein großes Stirnholzbrett eher dünn, empfohlen sind etwa 3 bis 4 cm.`);
-  else add('ok',`Fertige Dicke ${fmt(r.fT)} cm liegt im üblichen Bereich.`);
-  const near=r.RT.find(x=>Math.abs(r.ratio-x.q)<0.03);
-  if(near) add('ok',`Seitenverhältnis ${fmt(r.ratio,3)}: entspricht praktisch ${near.name} (${fmt(near.q,3)}).`);
-  else add('',`Seitenverhältnis ${fmt(r.ratio,3)}.`);
- }
- for(const x of r.RT){
-  const miss=x.n-r.nMax,hm=Math.floor(x.hmax*10)/10;
-  let t=`${x.name} (${fmt(x.q,3)}) bei ${fmt(r.B)} cm Tiefe: ${x.n} Streifen = ${fmt(x.w)} cm Breite (Soll ${fmt(r.B*x.q)} cm). `;
-  if(miss<=0) t+=`Mit ${fmt(r.H)} cm Streifenbreite machbar, maximale Dicke dafür ${fmt(hm,1)} cm.`;
-  else t+=`Bei ${fmt(r.H)} cm Dicke fehlen ${miss} Streifen, mit dieser Platte maximal ${fmt(hm,1)} cm Dicke.`;
-  add(miss<=0?'ok':'warn',t);
- }
- $('msgs').innerHTML=m;
- buildTex();draw3D();drawPlan();
-}
+        function update(){
+         R=compute();
+         const r=R;
+         let h='';
+         h+=row('Streifen aus der Platte (max.)',r.nMax);
+         h+=row('Verwendete Streifen',r.n,'big');
+         h+=row('Rohmaß Breite × Tiefe × Dicke',`${fmt(r.rawW)} × ${fmt(r.rawD)} × ${fmt(r.rawT)} cm`);
+         h+=row('Fertigmaß nach Abschliff',`${fmt(r.fW)} × ${fmt(r.fD)} × ${fmt(r.fT)} cm`,'');
+         h+=row('Seitenverhältnis',r.ratio?fmt(r.ratio,3):'–');
+         h+=row('Plattenlänge genutzt / Rest',`${fmt(r.used)} / ${fmt(r.rest)} cm`);
+         h+=row(`Gewicht (${sp}, ca.)`,`${fmt(r.kg,1)} kg`);
+         $('res').innerHTML=h;
+         let m='';
+         const add=(c,t)=>m+=`<div class="msg ${c}">${t}</div>`;
+         if(notice)add('warn',notice);
+         if(r.des>r.nMax&&r.nMax>0)add('warn',`Gewünschte Streifenzahl ${r.des} überschreitet das Maximum: Bei ${fmt(r.H)} cm Dicke reichen die Streifen aus der Platte nur für ${r.nMax}.`);
+         if(r.n<1) add('bad','Aus dieser Platte lässt sich mit den Vorgaben kein Streifen schneiden.');
+         else{
+          if(r.fT<3) add('warn',`Fertige Dicke ${fmt(r.fT)} cm: Für ein großes Stirnholzbrett eher dünn, empfohlen sind etwa 3 bis 4 cm.`);
+          else add('ok',`Fertige Dicke ${fmt(r.fT)} cm liegt im üblichen Bereich.`);
+          const near=r.RT.find(x=>Math.abs(r.ratio-x.q)<0.03);
+          if(near) add('ok',`Seitenverhältnis ${fmt(r.ratio,3)}: entspricht praktisch ${near.name} (${fmt(near.q,3)}).`);
+          else add('',`Seitenverhältnis ${fmt(r.ratio,3)}.`);
+         }
+         for(const x of r.RT){
+          const miss=x.n-r.nMax,hm=Math.floor(x.hmax*10)/10;
+          let t=`${x.name} (${fmt(x.q,3)}) bei ${fmt(r.B)} cm Tiefe: ${x.n} Streifen = ${fmt(x.w)} cm Breite (Soll ${fmt(r.B*x.q)} cm). `;
+          if(miss<=0) t+=`Mit ${fmt(r.H)} cm Streifenbreite machbar, maximale Dicke dafür ${fmt(hm,1)} cm.`;
+          else t+=`Bei ${fmt(r.H)} cm Dicke fehlen ${miss} Streifen, mit dieser Platte maximal ${fmt(hm,1)} cm Dicke.`;
+          add(miss<=0?'ok':'warn',t);
+         }
+         $('msgs').innerHTML=m;
+         buildTex();draw3D();drawPlan();
+        }
 
-function lamellaCuts(B,seed){
- const rnd=rng(seed);const cuts=[0];let y=0;
- while(y<B){const w=2.4+rnd()*2.2;y=Math.min(B,y+w);if(B-y<1.2)y=B;cuts.push(y)}
- return cuts;
-}
+        function lamellaCuts(B,seed){
+         const rnd=rng(seed);const cuts=[0];let y=0;
+         while(y<B){const w=2.4+rnd()*2.2;y=Math.min(B,y+w);if(B-y<1.2)y=B;cuts.push(y)}
+         return cuts;
+        }
 
-function buildTex(){
- const r=R;if(r.n<1){TEX=null;return}
- const S=SP[sp];
- const px=Math.max(3,Math.min(14,1500/Math.max(r.rawW,r.rawD,1)));
- const w=Math.max(8,Math.round(r.rawW*px)),h=Math.max(8,Math.round(r.rawD*px));
- const top=document.createElement('canvas');top.width=w;top.height=h;
- const g=top.getContext('2d');
- const rnd=rng(seed);
- const cuts=lamellaCuts(r.rawD,seed+7);
- const mode=$('mode').value,v=0.3+rng(seed+99)()*0.5;
- const nl=cuts.length-1;
- const lam=[];
- for(let j=0;j<nl;j++)lam.push({f:0.9+rnd()*0.2,cx:rnd()*r.D*px*3-r.D*px,cy:(cuts[j]+(cuts[j+1]-cuts[j])*(rnd()*1.6-0.3))*px,dx:(rnd()-0.5)*r.D*px*0.5,sp:(2+rnd()*3)*px*0.45,s:rnd()});
-  for(let i=0;i<r.n;i++){
-  const x0=i*r.D*px,cw=r.D*px;
-  const flip=mode==='alt'?(i%2===1):mode==='rnd'?rnd()<0.5:false;
-  const sf=1+(rnd()-0.5)*0.1*(0.3+v);
-  for(let j=0;j<nl;j++){
-   const jj=flip?nl-1-j:j;
-   const y0=(flip?r.rawD-cuts[j+1]:cuts[j])*px,y1=(flip?r.rawD-cuts[j]:cuts[j+1])*px;
-   const L=lam[jj];
-   g.save();g.beginPath();g.rect(x0,y0,cw,y1-y0);g.clip();
-   const fc=1+(L.f-1)*(1-0.7*v)+(rnd()-0.5)*0.24*v;
-   g.fillStyle=rgb(S.c,fc*sf);g.fillRect(x0,y0,cw,y1-y0);
-   const cx=x0+L.cx+i*L.dx+(rnd()-0.5)*cw*3*v;const cy=(flip?(r.rawD*px-L.cy):L.cy)+(rnd()-0.5)*(y1-y0)*v;
-   const maxR=Math.hypot(cw+Math.abs(L.cx)+40,(y1-y0)+60)+r.rawD*px*0.3;
-   for(let q=2,rr=L.sp;rr<maxR&&q<400;rr+=L.sp*(0.6+rnd()*0.9),q++){
-    g.beginPath();g.ellipse(cx,cy,rr*0.8,rr,0,0,Math.PI*2);
-    g.strokeStyle=rgb(S.r,1,0.18+rnd()*0.35);g.lineWidth=0.6+rnd()*1.4;g.stroke();
-   }
-   for(let q=0;q<5;q++){g.fillStyle=rgb(S.r,1,0.06);g.fillRect(x0+rnd()*cw,y0+rnd()*(y1-y0),1+rnd()*2,1+rnd()*2)}
-   g.restore();
-  }
- }
- g.strokeStyle='rgba(30,15,5,0.28)';g.lineWidth=1;
- for(let i=1;i<r.n;i++){g.beginPath();g.moveTo(i*r.D*px,0);g.lineTo(i*r.D*px,h);g.stroke()}
- g.strokeStyle='rgba(30,15,5,0.12)';
- for(const c of cuts.slice(1,-1)){g.beginPath();g.moveTo(0,c*px);g.lineTo(w,c*px);g.stroke()}
- const front=grain(Math.max(8,Math.round(r.rawW*px)),Math.max(8,Math.round(r.rawT*px)),S,11,[...Array(r.n-1)].map((_,i)=>(i+1)*r.D*px),[]);
- const side=grain(h,Math.max(8,Math.round(r.rawT*px)),S,23,[],cuts.slice(1,-1).map(c=>c*px));
- TEX={top,front,side};
-}
+        function buildTex(){
+         const r=R;if(r.n<1){TEX=null;return}
+         const S=SP[sp];
+         const px=Math.max(3,Math.min(14,1500/Math.max(r.rawW,r.rawD,1)));
+         const w=Math.max(8,Math.round(r.rawW*px)),h=Math.max(8,Math.round(r.rawD*px));
+         const top=document.createElement('canvas');top.width=w;top.height=h;
+         const g=top.getContext('2d');
+         const rnd=rng(seed);
+         const cuts=lamellaCuts(r.rawD,seed+7);
+         const mode=$('mode').value,v=0.3+rng(seed+99)()*0.5;
+         const nl=cuts.length-1;
+         const lam=[];
+         for(let j=0;j<nl;j++)lam.push({f:0.9+rnd()*0.2,cx:rnd()*r.D*px*3-r.D*px,cy:(cuts[j]+(cuts[j+1]-cuts[j])*(rnd()*1.6-0.3))*px,dx:(rnd()-0.5)*r.D*px*0.5,sp:(2+rnd()*3)*px*0.45,s:rnd()});
+          for(let i=0;i<r.n;i++){
+          const x0=i*r.D*px,cw=r.D*px;
+          const flip=mode==='alt'?(i%2===1):mode==='rnd'?rnd()<0.5:false;
+          const sf=1+(rnd()-0.5)*0.1*(0.3+v);
+          for(let j=0;j<nl;j++){
+           const jj=flip?nl-1-j:j;
+           const y0=(flip?r.rawD-cuts[j+1]:cuts[j])*px,y1=(flip?r.rawD-cuts[j]:cuts[j+1])*px;
+           const L=lam[jj];
+           g.save();g.beginPath();g.rect(x0,y0,cw,y1-y0);g.clip();
+           const fc=1+(L.f-1)*(1-0.7*v)+(rnd()-0.5)*0.24*v;
+           g.fillStyle=rgb(S.c,fc*sf);g.fillRect(x0,y0,cw,y1-y0);
+           const cx=x0+L.cx+i*L.dx+(rnd()-0.5)*cw*3*v;const cy=(flip?(r.rawD*px-L.cy):L.cy)+(rnd()-0.5)*(y1-y0)*v;
+           const maxR=Math.hypot(cw+Math.abs(L.cx)+40,(y1-y0)+60)+r.rawD*px*0.3;
+           for(let q=2,rr=L.sp;rr<maxR&&q<400;rr+=L.sp*(0.6+rnd()*0.9),q++){
+            g.beginPath();g.ellipse(cx,cy,rr*0.8,rr,0,0,Math.PI*2);
+            g.strokeStyle=rgb(S.r,1,0.18+rnd()*0.35);g.lineWidth=0.6+rnd()*1.4;g.stroke();
+           }
+           for(let q=0;q<5;q++){g.fillStyle=rgb(S.r,1,0.06);g.fillRect(x0+rnd()*cw,y0+rnd()*(y1-y0),1+rnd()*2,1+rnd()*2)}
+           g.restore();
+          }
+         }
+         g.strokeStyle='rgba(30,15,5,0.28)';g.lineWidth=1;
+         for(let i=1;i<r.n;i++){g.beginPath();g.moveTo(i*r.D*px,0);g.lineTo(i*r.D*px,h);g.stroke()}
+         g.strokeStyle='rgba(30,15,5,0.12)';
+         for(const c of cuts.slice(1,-1)){g.beginPath();g.moveTo(0,c*px);g.lineTo(w,c*px);g.stroke()}
+         const front=grain(Math.max(8,Math.round(r.rawW*px)),Math.max(8,Math.round(r.rawT*px)),S,11,[...Array(r.n-1)].map((_,i)=>(i+1)*r.D*px),[]);
+         const side=grain(h,Math.max(8,Math.round(r.rawT*px)),S,23,[],cuts.slice(1,-1).map(c=>c*px));
+         TEX={top,front,side};
+        }
 
-function grain(w,h,S,seed,sx,lx){
- const c=document.createElement('canvas');c.width=w;c.height=h;
- const g=c.getContext('2d');const rnd=rng(seed);
- g.fillStyle=rgb(S.c,0.97);g.fillRect(0,0,w,h);
- for(let x=0;x<w;x+=1){
-  const a=rnd();if(a<0.35)continue;
-  const ph=rnd()*6,amp=rnd()*1.5;
-  g.strokeStyle=rgb(a>0.7?S.r:S.c,a>0.7?1:(0.85+rnd()*0.15),0.1+rnd()*0.3);
-  g.lineWidth=0.5+rnd()*1.2;
-  g.beginPath();
-  for(let y=0;y<=h;y+=4){const xx=x+Math.sin(y*0.05+ph)*amp;y===0?g.moveTo(xx,y):g.lineTo(xx,y)}
-  g.stroke();
- }
- g.strokeStyle='rgba(30,15,5,0.3)';g.lineWidth=1;
- for(const x of sx.concat(lx)){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
- return c;
-}
+        function grain(w,h,S,seed,sx,lx){
+         const c=document.createElement('canvas');c.width=w;c.height=h;
+         const g=c.getContext('2d');const rnd=rng(seed);
+         g.fillStyle=rgb(S.c,0.97);g.fillRect(0,0,w,h);
+         for(let x=0;x<w;x+=1){
+          const a=rnd();if(a<0.35)continue;
+          const ph=rnd()*6,amp=rnd()*1.5;
+          g.strokeStyle=rgb(a>0.7?S.r:S.c,a>0.7?1:(0.85+rnd()*0.15),0.1+rnd()*0.3);
+          g.lineWidth=0.5+rnd()*1.2;
+          g.beginPath();
+          for(let y=0;y<=h;y+=4){const xx=x+Math.sin(y*0.05+ph)*amp;y===0?g.moveTo(xx,y):g.lineTo(xx,y)}
+          g.stroke();
+         }
+         g.strokeStyle='rgba(30,15,5,0.3)';g.lineWidth=1;
+         for(const x of sx.concat(lx)){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
+         return c;
+        }
 
-function draw3D(){
- const cv=$('c3d'),ctx=cv.getContext('2d');
- ctx.setTransform(1,0,0,1,0,0);
- const gr=ctx.createLinearGradient(0,0,0,cv.height);gr.addColorStop(0,css('--cv1'));gr.addColorStop(1,css('--cv2'));
- ctx.fillStyle=gr;ctx.fillRect(0,0,cv.width,cv.height);
- if(!TEX||R.fW<=0){ctx.fillStyle=css('--mut');ctx.font='18px sans-serif';ctx.fillText('Keine gültige Konfiguration',30,50);return}
- const W=R.fW,Dp=R.fD,T=R.fT;
- const cy_=Math.cos(view.yaw),sy_=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp_=Math.sin(view.pitch);
- const diag=Math.sqrt(W*W+Dp*Dp+T*T);
- let mx=0,my=0;
- {const IY=-0.7,IP=0.65,cY=Math.cos(IY),sY=Math.sin(IY),cP=Math.cos(IP),sP=Math.sin(IP);
-  for(const a of[-1,1])for(const b of[-1,1])for(const c of[-1,1]){
-   const x=a*W/2,y=b*T/2,z=c*Dp/2,x1=x*cY+z*sY,z1=-x*sY+z*cY,y2=y*cP-z1*sP;
-   mx=Math.max(mx,Math.abs(x1));my=Math.max(my,Math.abs(y2));}}
- const mg=44;
- const s=view.zoom*Math.min((cv.width/2-mg)/mx,(cv.height/2-mg)/my);
- const cx=cv.width/2,cy=cv.height/2;
- const rot=p=>{const x1=p[0]*cy_+p[2]*sy_,z1=-p[0]*sy_+p[2]*cy_;const y2=p[1]*cp-z1*sp_,z2=p[1]*sp_+z1*cp;return[x1,y2,z2]};
- const pr=p=>{const q=rot(p);return[cx+q[0]*s,cy-q[1]*s]};
- const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+        function draw3D(){
+         const cv=$('c3d'),ctx=cv.getContext('2d');
+         ctx.setTransform(1,0,0,1,0,0);
+         const gr=ctx.createLinearGradient(0,0,0,cv.height);gr.addColorStop(0,css('--cv1'));gr.addColorStop(1,css('--cv2'));
+         ctx.fillStyle=gr;ctx.fillRect(0,0,cv.width,cv.height);
+         if(!TEX||R.fW<=0){ctx.fillStyle=css('--mut');ctx.font='18px sans-serif';ctx.fillText('Keine gültige Konfiguration',30,50);return}
+         const W=R.fW,Dp=R.fD,T=R.fT;
+         const cy_=Math.cos(view.yaw),sy_=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp_=Math.sin(view.pitch);
+         const diag=Math.sqrt(W*W+Dp*Dp+T*T);
+         let mx=0,my=0;
+         {const IY=-0.7,IP=0.65,cY=Math.cos(IY),sY=Math.sin(IY),cP=Math.cos(IP),sP=Math.sin(IP);
+          for(const a of[-1,1])for(const b of[-1,1])for(const c of[-1,1]){
+           const x=a*W/2,y=b*T/2,z=c*Dp/2,x1=x*cY+z*sY,z1=-x*sY+z*cY,y2=y*cP-z1*sP;
+           mx=Math.max(mx,Math.abs(x1));my=Math.max(my,Math.abs(y2));}}
+         const mg=44;
+         const s=view.zoom*Math.min((cv.width/2-mg)/mx,(cv.height/2-mg)/my);
+         const cx=cv.width/2,cy=cv.height/2;
+         const rot=p=>{const x1=p[0]*cy_+p[2]*sy_,z1=-p[0]*sy_+p[2]*cy_;const y2=p[1]*cp-z1*sp_,z2=p[1]*sp_+z1*cp;return[x1,y2,z2]};
+         const pr=p=>{const q=rot(p);return[cx+q[0]*s,cy-q[1]*s]};
+         const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
 
- const chm=Math.max(0,Math.min(val('fase')/10,T/2-0.02,Math.min(W,Dp)/2-0.1));
- const rad=Math.max(0,Math.min(val('rund')/10,Math.min(W,Dp)/2-0.05));
- if(chm>0||rad>0){
-  const hw=W/2,hd=Dp/2,seg=8,round=$('fform').value==='round',K=chm>0?(round?6:1):0;
-  const outline=(a,b,r)=>{r=Math.max(r,0.02);r=Math.min(r,a-0.001,b-0.001);const cs=[[a-r,b-r,0],[-(a-r),b-r,Math.PI/2],[-(a-r),-(b-r),Math.PI],[a-r,-(b-r),1.5*Math.PI]];const o=[];for(const c of cs)for(let k=0;k<=seg;k++){const an=c[2]+k/seg*Math.PI/2;o.push([c[0]+r*Math.cos(an),c[1]+r*Math.sin(an)])}return o};
-  const yT=T/2;
-  const lev=[];
-  for(let l=0;l<=K;l++){
-   let d=0,y=yT-chm;
-   if(chm>0){const th=l/K*Math.PI/2;if(round){d=chm*(1-Math.cos(th));y=yT-chm+chm*Math.sin(th)}else{d=chm*l/K;y=yT-chm+chm*l/K}}
-   else{y=yT}
-   lev.push({o:outline(hw-d,hd-d,rad-d),y});
-  }
-  if(chm<=0)lev.length=1;
-  const n=lev[0].o.length;
-  const V=(p,y)=>[p[0],y,p[1]];
-  const polys=[];
-  const topUV=v=>[(v[0]+hw)/W*TEX.top.width,(v[2]+hd)/Dp*TEX.top.height];
-  const wallUV=(v,tex,front)=>{const u=front?(v[0]+hw)/W:(v[0]>0?(hd-v[2])/Dp:(v[2]+hd)/Dp);return[u*tex.width,(yT-v[1])/T*tex.height]};
-  const last=lev[lev.length-1];
-  polys.push({v:last.o.map(q=>V(q,yT)),tex:TEX.top,uvf:topUV,nn:[0,1,0]});
-  polys.push({v:last.o.map(q=>V(q,-yT)),tex:TEX.top,uvf:topUV,nn:[0,-1,0]});
-  for(let i=0;i<n;i++){
-   const j=(i+1)%n;
-   for(let l=0;l<lev.length-1;l++){
-    const A=lev[l],B=lev[l+1];
-    polys.push({v:[V(A.o[i],A.y),V(A.o[j],A.y),V(B.o[j],B.y),V(B.o[i],B.y)],tex:TEX.top,uvf:topUV});
-    polys.push({v:[V(A.o[i],-A.y),V(A.o[j],-A.y),V(B.o[j],-B.y),V(B.o[i],-B.y)],tex:TEX.top,uvf:topUV});
-   }
-   const P=lev[0].o,y1=lev[0].y,y2=-lev[0].y;
-   const dx=P[j][0]-P[i][0],dz=P[j][1]-P[i][1];
-   const front=Math.abs(dx)>=Math.abs(dz);const tex=front?TEX.front:TEX.side;
-   polys.push({v:[V(P[i],y1),V(P[j],y1),V(P[j],y2),V(P[i],y2)],tex,uvf:v=>wallUV(v,tex,front)});
-  }
-  const Lv2=[-0.35,0.8,0.55],ll2=Math.hypot(...Lv2);
-  for(const pg of polys){
-   const vs=pg.v;let nn=pg.nn;
-   if(!nn){
-    const a=vs[0],b=vs[1],c=vs[2];
-    const e1=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],e2=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
-    nn=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];
-    const m=[0,0,0];for(const q of vs){m[0]+=q[0];m[1]+=q[1];m[2]+=q[2]}
-    if(nn[0]*m[0]+nn[1]*m[1]+nn[2]*m[2]<0)nn=[-nn[0],-nn[1],-nn[2]];
-    const l=Math.hypot(...nn);if(l<1e-9)continue;nn=[nn[0]/l,nn[1]/l,nn[2]/l];
-   }
-   const rn=rot(nn);if(rn[2]<=0.0001)continue;
-   const sp2=vs.map(pr);
-   const ids=[0,Math.floor(vs.length/3),Math.floor(vs.length*2/3)];
-   if(vs.length===4){ids[0]=0;ids[1]=1;ids[2]=2}
-   const uv=ids.map(k=>pg.uvf(vs[k])),q=ids.map(k=>sp2[k]);
-   const du1=uv[1][0]-uv[0][0],dv1=uv[1][1]-uv[0][1],du2=uv[2][0]-uv[0][0],dv2=uv[2][1]-uv[0][1];
-   const det=du1*dv2-du2*dv1;if(Math.abs(det)<1e-9)continue;
-   const x1=q[1][0]-q[0][0],x2=q[2][0]-q[0][0],y1_=q[1][1]-q[0][1],y2_=q[2][1]-q[0][1];
-   const A=(x1*dv2-x2*dv1)/det,C=(x2*du1-x1*du2)/det,Bb=(y1_*dv2-y2_*dv1)/det,Dd=(y2_*du1-y1_*du2)/det;
-   const E=q[0][0]-A*uv[0][0]-C*uv[0][1],F=q[0][1]-Bb*uv[0][0]-Dd*uv[0][1];
-   let mx_=0,my_=0;for(const t of sp2){mx_+=t[0];my_+=t[1]}mx_/=sp2.length;my_/=sp2.length;
-   const ex=vs.length>6?sp2:sp2.map(t=>{const dx=t[0]-mx_,dy=t[1]-my_,l=Math.hypot(dx,dy)||1;return[t[0]+dx/l*0.5,t[1]+dy/l*0.5]});
-   ctx.save();ctx.setTransform(1,0,0,1,0,0);
-   ctx.beginPath();ex.forEach((t,k)=>k?ctx.lineTo(t[0],t[1]):ctx.moveTo(t[0],t[1]));ctx.closePath();ctx.clip();
-   ctx.setTransform(A,Bb,C,Dd,E,F);ctx.drawImage(pg.tex,0,0);
-   ctx.setTransform(1,0,0,1,0,0);
-   const rl=0.5+0.5*Math.max(0,(rn[0]*Lv2[0]+rn[1]*Lv2[1]+rn[2]*Lv2[2])/ll2);
-   ctx.fillStyle=`rgba(0,0,0,${(1-rl)*0.8})`;ctx.fillRect(0,0,cv.width,cv.height);
-   ctx.restore();
-  }
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.fillStyle=css('--mut');ctx.font='15px sans-serif';
-  ctx.fillText(`${sp}: ${fmt(W)} × ${fmt(Dp)} × ${fmt(T)} cm, Fase ${fmt(chm*10,1)} mm${round?' (rund)':''}, Eckenradius ${fmt(rad*10,1)} mm`,16,cv.height-16);
-  return;
- }
- const faces=[
-  {o:[-W/2,T/2,-Dp/2],u:[W,0,0],v:[0,0,Dp],n:[0,1,0],t:TEX.top},
-  {o:[-W/2,-T/2,-Dp/2],u:[W,0,0],v:[0,0,Dp],n:[0,-1,0],t:TEX.top},
-  {o:[-W/2,T/2,Dp/2],u:[W,0,0],v:[0,-T,0],n:[0,0,1],t:TEX.front},
-  {o:[-W/2,T/2,-Dp/2],u:[W,0,0],v:[0,-T,0],n:[0,0,-1],t:TEX.front},
-  {o:[W/2,T/2,Dp/2],u:[0,0,-Dp],v:[0,-T,0],n:[1,0,0],t:TEX.side},
-  {o:[-W/2,T/2,-Dp/2],u:[0,0,Dp],v:[0,-T,0],n:[-1,0,0],t:TEX.side}
- ];
- const Lv=[-0.35,0.8,0.55];const ll=Math.hypot(...Lv);
- for(const f of faces){
-  const nn=rot(f.n);if(nn[2]<=0.0001)continue;
-  const o=pr(f.o),pu=pr(add(f.o,f.u)),pv=pr(add(f.o,f.v)),pw=pr(add(add(f.o,f.u),f.v));
-  const tw=f.t.width,th=f.t.height;
-  ctx.setTransform((pu[0]-o[0])/tw,(pu[1]-o[1])/tw,(pv[0]-o[0])/th,(pv[1]-o[1])/th,o[0],o[1]);
-  ctx.drawImage(f.t,0,0);
-  const light=0.5+0.5*Math.max(0,(nn[0]*Lv[0]+nn[1]*Lv[1]+nn[2]*Lv[2])/ll);
-  ctx.fillStyle=`rgba(0,0,0,${(1-light)*0.8})`;ctx.fillRect(0,0,tw,th);
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.strokeStyle='rgba(0,0,0,0.45)';ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(o[0],o[1]);ctx.lineTo(pu[0],pu[1]);ctx.lineTo(pw[0],pw[1]);ctx.lineTo(pv[0],pv[1]);ctx.closePath();ctx.stroke();
- }
- ctx.fillStyle=css('--mut');ctx.font='15px sans-serif';
- ctx.fillText(`${sp}: ${fmt(W)} × ${fmt(Dp)} × ${fmt(T)} cm`,16,cv.height-16);
-}
+         const chm=Math.max(0,Math.min(val('fase')/10,T/2-0.02,Math.min(W,Dp)/2-0.1));
+         const rad=Math.max(0,Math.min(val('rund')/10,Math.min(W,Dp)/2-0.05));
+         if(chm>0||rad>0){
+          const hw=W/2,hd=Dp/2,seg=8,round=$('fform').value==='round',K=chm>0?(round?6:1):0;
+          const outline=(a,b,r)=>{r=Math.max(r,0.02);r=Math.min(r,a-0.001,b-0.001);const cs=[[a-r,b-r,0],[-(a-r),b-r,Math.PI/2],[-(a-r),-(b-r),Math.PI],[a-r,-(b-r),1.5*Math.PI]];const o=[];for(const c of cs)for(let k=0;k<=seg;k++){const an=c[2]+k/seg*Math.PI/2;o.push([c[0]+r*Math.cos(an),c[1]+r*Math.sin(an)])}return o};
+          const yT=T/2;
+          const lev=[];
+          for(let l=0;l<=K;l++){
+           let d=0,y=yT-chm;
+           if(chm>0){const th=l/K*Math.PI/2;if(round){d=chm*(1-Math.cos(th));y=yT-chm+chm*Math.sin(th)}else{d=chm*l/K;y=yT-chm+chm*l/K}}
+           else{y=yT}
+           lev.push({o:outline(hw-d,hd-d,rad-d),y});
+          }
+          if(chm<=0)lev.length=1;
+          const n=lev[0].o.length;
+          const V=(p,y)=>[p[0],y,p[1]];
+          const polys=[];
+          const topUV=v=>[(v[0]+hw)/W*TEX.top.width,(v[2]+hd)/Dp*TEX.top.height];
+          const wallUV=(v,tex,front)=>{const u=front?(v[0]+hw)/W:(v[0]>0?(hd-v[2])/Dp:(v[2]+hd)/Dp);return[u*tex.width,(yT-v[1])/T*tex.height]};
+          const last=lev[lev.length-1];
+          polys.push({v:last.o.map(q=>V(q,yT)),tex:TEX.top,uvf:topUV,nn:[0,1,0]});
+          polys.push({v:last.o.map(q=>V(q,-yT)),tex:TEX.top,uvf:topUV,nn:[0,-1,0]});
+          for(let i=0;i<n;i++){
+           const j=(i+1)%n;
+           for(let l=0;l<lev.length-1;l++){
+            const A=lev[l],B=lev[l+1];
+            polys.push({v:[V(A.o[i],A.y),V(A.o[j],A.y),V(B.o[j],B.y),V(B.o[i],B.y)],tex:TEX.top,uvf:topUV});
+            polys.push({v:[V(A.o[i],-A.y),V(A.o[j],-A.y),V(B.o[j],-B.y),V(B.o[i],-B.y)],tex:TEX.top,uvf:topUV});
+           }
+           const P=lev[0].o,y1=lev[0].y,y2=-lev[0].y;
+           const dx=P[j][0]-P[i][0],dz=P[j][1]-P[i][1];
+           const front=Math.abs(dx)>=Math.abs(dz);const tex=front?TEX.front:TEX.side;
+           polys.push({v:[V(P[i],y1),V(P[j],y1),V(P[j],y2),V(P[i],y2)],tex,uvf:v=>wallUV(v,tex,front)});
+          }
+          const Lv2=[-0.35,0.8,0.55],ll2=Math.hypot(...Lv2);
+          for(const pg of polys){
+           const vs=pg.v;let nn=pg.nn;
+           if(!nn){
+            const a=vs[0],b=vs[1],c=vs[2];
+            const e1=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],e2=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+            nn=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];
+            const m=[0,0,0];for(const q of vs){m[0]+=q[0];m[1]+=q[1];m[2]+=q[2]}
+            if(nn[0]*m[0]+nn[1]*m[1]+nn[2]*m[2]<0)nn=[-nn[0],-nn[1],-nn[2]];
+            const l=Math.hypot(...nn);if(l<1e-9)continue;nn=[nn[0]/l,nn[1]/l,nn[2]/l];
+           }
+           const rn=rot(nn);if(rn[2]<=0.0001)continue;
+           const sp2=vs.map(pr);
+           const ids=[0,Math.floor(vs.length/3),Math.floor(vs.length*2/3)];
+           if(vs.length===4){ids[0]=0;ids[1]=1;ids[2]=2}
+           const uv=ids.map(k=>pg.uvf(vs[k])),q=ids.map(k=>sp2[k]);
+           const du1=uv[1][0]-uv[0][0],dv1=uv[1][1]-uv[0][1],du2=uv[2][0]-uv[0][0],dv2=uv[2][1]-uv[0][1];
+           const det=du1*dv2-du2*dv1;if(Math.abs(det)<1e-9)continue;
+           const x1=q[1][0]-q[0][0],x2=q[2][0]-q[0][0],y1_=q[1][1]-q[0][1],y2_=q[2][1]-q[0][1];
+           const A=(x1*dv2-x2*dv1)/det,C=(x2*du1-x1*du2)/det,Bb=(y1_*dv2-y2_*dv1)/det,Dd=(y2_*du1-y1_*du2)/det;
+           const E=q[0][0]-A*uv[0][0]-C*uv[0][1],F=q[0][1]-Bb*uv[0][0]-Dd*uv[0][1];
+           let mx_=0,my_=0;for(const t of sp2){mx_+=t[0];my_+=t[1]}mx_/=sp2.length;my_/=sp2.length;
+           const ex=vs.length>6?sp2:sp2.map(t=>{const dx=t[0]-mx_,dy=t[1]-my_,l=Math.hypot(dx,dy)||1;return[t[0]+dx/l*0.5,t[1]+dy/l*0.5]});
+           ctx.save();ctx.setTransform(1,0,0,1,0,0);
+           ctx.beginPath();ex.forEach((t,k)=>k?ctx.lineTo(t[0],t[1]):ctx.moveTo(t[0],t[1]));ctx.closePath();ctx.clip();
+           ctx.setTransform(A,Bb,C,Dd,E,F);ctx.drawImage(pg.tex,0,0);
+           ctx.setTransform(1,0,0,1,0,0);
+           const rl=0.5+0.5*Math.max(0,(rn[0]*Lv2[0]+rn[1]*Lv2[1]+rn[2]*Lv2[2])/ll2);
+           ctx.fillStyle=`rgba(0,0,0,${(1-rl)*0.8})`;ctx.fillRect(0,0,cv.width,cv.height);
+           ctx.restore();
+          }
+          ctx.setTransform(1,0,0,1,0,0);
+          ctx.fillStyle=css('--mut');ctx.font='15px sans-serif';
+          ctx.fillText(`${sp}: ${fmt(W)} × ${fmt(Dp)} × ${fmt(T)} cm, Fase ${fmt(chm*10,1)} mm${round?' (rund)':''}, Eckenradius ${fmt(rad*10,1)} mm`,16,cv.height-16);
+          return;
+         }
+         const faces=[
+          {o:[-W/2,T/2,-Dp/2],u:[W,0,0],v:[0,0,Dp],n:[0,1,0],t:TEX.top},
+          {o:[-W/2,-T/2,-Dp/2],u:[W,0,0],v:[0,0,Dp],n:[0,-1,0],t:TEX.top},
+          {o:[-W/2,T/2,Dp/2],u:[W,0,0],v:[0,-T,0],n:[0,0,1],t:TEX.front},
+          {o:[-W/2,T/2,-Dp/2],u:[W,0,0],v:[0,-T,0],n:[0,0,-1],t:TEX.front},
+          {o:[W/2,T/2,Dp/2],u:[0,0,-Dp],v:[0,-T,0],n:[1,0,0],t:TEX.side},
+          {o:[-W/2,T/2,-Dp/2],u:[0,0,Dp],v:[0,-T,0],n:[-1,0,0],t:TEX.side}
+         ];
+         const Lv=[-0.35,0.8,0.55];const ll=Math.hypot(...Lv);
+         for(const f of faces){
+          const nn=rot(f.n);if(nn[2]<=0.0001)continue;
+          const o=pr(f.o),pu=pr(add(f.o,f.u)),pv=pr(add(f.o,f.v)),pw=pr(add(add(f.o,f.u),f.v));
+          const tw=f.t.width,th=f.t.height;
+          ctx.setTransform((pu[0]-o[0])/tw,(pu[1]-o[1])/tw,(pv[0]-o[0])/th,(pv[1]-o[1])/th,o[0],o[1]);
+          ctx.drawImage(f.t,0,0);
+          const light=0.5+0.5*Math.max(0,(nn[0]*Lv[0]+nn[1]*Lv[1]+nn[2]*Lv[2])/ll);
+          ctx.fillStyle=`rgba(0,0,0,${(1-light)*0.8})`;ctx.fillRect(0,0,tw,th);
+          ctx.setTransform(1,0,0,1,0,0);
+          ctx.strokeStyle='rgba(0,0,0,0.45)';ctx.lineWidth=1;
+          ctx.beginPath();ctx.moveTo(o[0],o[1]);ctx.lineTo(pu[0],pu[1]);ctx.lineTo(pw[0],pw[1]);ctx.lineTo(pv[0],pv[1]);ctx.closePath();ctx.stroke();
+         }
+         ctx.fillStyle=css('--mut');ctx.font='15px sans-serif';
+         ctx.fillText(`${sp}: ${fmt(W)} × ${fmt(Dp)} × ${fmt(T)} cm`,16,cv.height-16);
+        }
 
-function drawPlan(){
- const cv=$('cplan'),g=cv.getContext('2d');
- g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
- const r=R;if(!(r.L>0&&r.B>0))return;
- const S=SP[sp];
- const m=20;const sc=(cv.width-2*m)/r.L;
- const ph=Math.min(cv.height-60,r.B*sc);
- const y0=30,scy=ph/r.B;
- g.fillStyle=css('--btn');g.fillRect(m,y0,r.L*sc,ph);
- g.strokeStyle=css('--mut');g.strokeRect(m,y0,r.L*sc,ph);
- g.fillStyle='rgba(229,118,107,0.18)';
- if(r.rand>0){g.fillRect(m,y0,r.rand*sc,ph);g.fillRect(m+(r.L-r.rand)*sc,y0,r.rand*sc,ph)}
- for(let i=0;i<r.nMax;i++){
-  const x=m+(r.rand+i*(r.H+r.k))*sc;
-  const used=i<r.n;
-  g.fillStyle=used?rgb(S.c,i%2?0.92:1):'rgba(150,140,125,0.25)';
-  g.fillRect(x,y0,r.H*sc,ph);
-  g.strokeStyle=used?'rgba(0,0,0,0.5)':'rgba(255,255,255,0.15)';g.strokeRect(x,y0,r.H*sc,ph);
-  if(i<r.nMax-1){g.fillStyle=css('--bad');g.fillRect(x+r.H*sc,y0,Math.max(1,r.k*sc),ph)}
- }
- if(r.nMax>0){
-  const xe=m+(r.rand+r.nMax*(r.H+r.k)-r.k)*sc;
-  const xr=m+(r.L-r.rand)*sc;
-  if(xr>xe+1){g.fillStyle='rgba(150,140,125,0.35)';g.fillRect(xe,y0,xr-xe,ph);g.fillStyle=css('--tx');g.font='13px sans-serif';if(xr-xe>40)g.fillText('Rest',xe+4,y0+18)}
- }
- g.fillStyle=css('--tx');g.font='14px sans-serif';
- g.fillText(`${fmt(r.L)} cm`,m,18);
- g.fillText(`${fmt(r.B)} cm`,m+4,y0+ph+18);
- g.fillStyle=css('--mut');
- g.fillText(`${r.n} von ${r.nMax} Streifen à ${fmt(r.H)} cm, Schnittfuge ${fmt(r.k*10)} mm (rot)`,m+120,18);
-}
+        function drawPlan(){
+         const cv=$('cplan'),g=cv.getContext('2d');
+         g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
 
-function buildSwatches(){
- const el=$('sw');el.innerHTML='';
- for(const k in SP){
-  const b=document.createElement('button');
-  b.innerHTML=`<i style="background:${rgb(SP[k].c)}"></i>${k}`;
-  if(k===sp)b.className='on';
-  b.onclick=()=>{sp=k;buildSwatches();update()};
-  el.appendChild(b);
- }
-}
+         const r=R;if(!(r.L>0&&r.B>0))return;
+         const S=SP[sp];
+         const m=20;const sc=(cv.width-2*m)/r.L;
+         const ph=Math.min(cv.height-60,r.B*sc);
+         const y0=30,scy=ph/r.B;
 
-['L','B','D','H','K','R','A','N'].forEach(id=>$(id).addEventListener('input',()=>{notice=null;update()}));
-$('mode').addEventListener('input',update);
-['fase','rund','fform'].forEach(id=>$(id).addEventListener('input',draw3D));
-$('bSeed').onclick=()=>{seed=1+Math.floor(Math.random()*1e6);update()};
-$('bMax').onclick=()=>{$('N').value='';update()};
-const applyRatio=i=>{
- const x=compute().RT[i];if(x.n<1)return;
- const r=compute();
- const h=Math.floor(x.hmax*10)/10;
- notice=x.n>r.nMax?`${x.name}: Bei ${fmt(r.H)} cm Dicke reichen die Streifen aus der Platte nicht (${r.nMax} von ${x.n} nötigen Streifen). Die Dicke wurde auf ${fmt(h,1)} cm reduziert, damit alle ${x.n} Streifen aus der Platte passen.`:null;
- $('N').value=x.n;
- if(h>0&&(x.n>r.nMax||h<r.H))$('H').value=h;
- update();
-};
-$('bGold').onclick=()=>applyRatio(0);
-$('b43').onclick=()=>applyRatio(1);
-$('b32').onclick=()=>applyRatio(2);
-$('vTop').onclick=()=>{view.yaw=0;view.pitch=1.5;draw3D()};
-$('vIso').onclick=()=>{view.yaw=-0.7;view.pitch=0.65;view.zoom=1;draw3D()};
+         g.fillStyle=css('--btn');g.fillRect(m,y0,r.L*sc,ph);
+         g.strokeStyle=css('--mut');g.strokeRect(m,y0,r.L*sc,ph);
+         g.fillStyle='rgba(229,118,107,0.18)';
+         if(r.rand>0){g.fillRect(m,y0,r.rand*sc,ph);g.fillRect(m+(r.L-r.rand)*sc,y0,r.rand*sc,ph)}
 
-const c3=$('c3d');let drag=null;
-c3.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];c3.setPointerCapture(e.pointerId);c3.style.cursor='grabbing'});
-c3.addEventListener('pointerup',()=>{drag=null;c3.style.cursor='grab'});
-c3.addEventListener('pointermove',e=>{
- if(!drag)return;
- view.yaw+=(e.clientX-drag[0])*0.01;
- view.pitch=Math.max(-1.5,Math.min(1.5,view.pitch+(e.clientY-drag[1])*0.01));
- drag=[e.clientX,e.clientY];draw3D();
-});
-c3.addEventListener('wheel',e=>{e.preventDefault();view.zoom=Math.max(0.4,Math.min(3,view.zoom*(e.deltaY<0?1.08:0.93)));draw3D()},{passive:false});
-setInterval(()=>{if($('spin').checked&&!drag){view.yaw+=0.012;draw3D()}},30);
+         for(let i=0;i<r.nMax;i++){
+          const x=m+(r.rand+i*(r.H+r.k))*sc;
+          const used=i<r.n;
+          g.fillStyle=used?rgb(S.c,i%2?0.92:1):'rgba(150,140,125,0.25)';
+          g.fillRect(x,y0,r.H*sc,ph);
+          g.strokeStyle=used?'rgba(0,0,0,0.5)':'rgba(255,255,255,0.15)';g.strokeRect(x,y0,r.H*sc,ph);
+          if(i<r.nMax-1){g.fillStyle=css('--bad');g.fillRect(x+r.H*sc,y0,Math.max(1,r.k*sc),ph)}
+         }
 
-function setTheme(t,save){
- document.documentElement.dataset.theme=t;
- $('theme').innerHTML=t==='dark'
-  ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
-  :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
- if(save)try{localStorage.setItem('theme',t)}catch(e){}
- if(R){draw3D();drawPlan()}
-}
-$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
-let st=null;try{st=localStorage.getItem('theme')}catch(e){}
-setTheme(st||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'),false);
-buildSwatches();update();
+         if(r.nMax>0){
+          const xe=m+(r.rand+r.nMax*(r.H+r.k)-r.k)*sc;
+          const xr=m+(r.L-r.rand)*sc;
+          if(xr>xe+1){g.fillStyle='rgba(150,140,125,0.35)';g.fillRect(xe,y0,xr-xe,ph);g.fillStyle=css('--tx');g.font='13px sans-serif';if(xr-xe>40)g.fillText('Rest',xe+4,y0+18)}
+         }
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('workers/stirnholz.js').catch(() => {});
-  });
-}
-</script>
+         g.fillStyle=css('--tx');g.font='14px sans-serif';
+         g.fillText(`${fmt(r.L)} cm`,m,18);
+         g.fillText(`${fmt(r.B)} cm`,m+4,y0+ph+18);
+         g.fillStyle=css('--mut');
+         g.fillText(`${r.n} von ${r.nMax} Streifen à ${fmt(r.H)} cm, Schnittfuge ${fmt(r.k*10)} mm (rot)`,m+120,18);
+        }
+
+        function buildSwatches(){
+         const el=$('sw');el.innerHTML='';
+         for(const k in SP){
+          const b=document.createElement('button');
+          b.innerHTML=`<i style="background:${rgb(SP[k].c)}"></i>${k}`;
+          if(k===sp)b.className='on';
+          b.onclick=()=>{sp=k;buildSwatches();update()};
+          el.appendChild(b);
+         }
+        }
+
+        ['L','B','D','H','K','R','A','N'].forEach(id=>$(id).addEventListener('input',()=>{notice=null;update()}));
+        $('mode').addEventListener('input',update);
+        ['fase','rund','fform'].forEach(id=>$(id).addEventListener('input',draw3D));
+        $('bSeed').onclick=()=>{seed=1+Math.floor(Math.random()*1e6);update()};
+        $('bMax').onclick=()=>{$('N').value='';update()};
+
+        const applyRatio=i=>{
+         const x=compute().RT[i];if(x.n<1)return;
+         const r=compute();
+         const h=Math.floor(x.hmax*10)/10;
+         notice=x.n>r.nMax?`${x.name}: Bei ${fmt(r.H)} cm Dicke reichen die Streifen aus der Platte nicht (${r.nMax} von ${x.n} nötigen Streifen). Die Dicke wurde auf ${fmt(h,1)} cm reduziert, damit alle ${x.n} Streifen aus der Platte passen.`:null;
+         $('N').value=x.n;
+         if(h>0&&(x.n>r.nMax||h<r.H))$('H').value=h;
+         update();
+        };
+
+        $('bGold').onclick=()=>applyRatio(0);
+        $('b43').onclick=()=>applyRatio(1);
+        $('b32').onclick=()=>applyRatio(2);
+        $('vTop').onclick=()=>{view.yaw=0;view.pitch=1.5;draw3D()};
+        $('vIso').onclick=()=>{view.yaw=-0.7;view.pitch=0.65;view.zoom=1;draw3D()};
+
+        const c3=$('c3d');let drag=null;
+        c3.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];c3.setPointerCapture(e.pointerId);c3.style.cursor='grabbing'});
+        c3.addEventListener('pointerup',()=>{drag=null;c3.style.cursor='grab'});
+        c3.addEventListener('pointermove',e=>{
+         if(!drag)return;
+         view.yaw+=(e.clientX-drag[0])*0.01;
+         view.pitch=Math.max(-1.5,Math.min(1.5,view.pitch+(e.clientY-drag[1])*0.01));
+         drag=[e.clientX,e.clientY];draw3D();
+        });
+
+        c3.addEventListener('wheel',e=>{e.preventDefault();view.zoom=Math.max(0.4,Math.min(3,view.zoom*(e.deltaY<0?1.08:0.93)));draw3D()},{passive:false});
+        setInterval(()=>{if($('spin').checked&&!drag){view.yaw+=0.012;draw3D()}},30);
+
+        function setTheme(t,save){
+         document.documentElement.dataset.theme=t;
+         $('theme').innerHTML=t==='dark'
+          ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+          :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+         if(save)try{localStorage.setItem('theme',t)}catch(e){}
+         if(R){draw3D();drawPlan()}
+        }
+
+        $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
+        let st=null;try{st=localStorage.getItem('theme')}catch(e){}
+        setTheme(st||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'),false);
+        buildSwatches();update();
+
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('workers/stirnholz.js').catch(() => {});
+          });
+        }
+    </script>
 </body>
 </html>

@@ -13,6 +13,12 @@ Kann als Web-App auf unterstützen Geräten zum Home-Screen hinzugefügt und off
 
 ![Stirnholzbrett-Konfigurator auf dem Desktop](https://raw.githubusercontent.com/nurtext/stirnholzbrett-konfigurator/refs/heads/main/docs/screenshots/desktop.png)
 
+## Inspiration & Ursprüngliche Idee
+
+Ursprünglich habe ich es zum ersten mal [hier](https://www.youtube.com/watch?v=6Hg84xbgWdo), [hier](https://www.youtube.com/watch?v=_nCP7yg43TQ) und [hier](https://www.youtube.com/watch?v=3VY1W1MkKgo) auf YouTube gesehen.
+
+Den Konfigurator habe ich mir selbst ausgedacht, da ich mir zuvor bereits ausgerechnet hatte, welche Leimholzplatte ich wohl benötigen würde. Ich wollte möglichst wenig Verschnitt haben und eine solche Platte optimal ausnutzen. Zusätzlich fand ich es hilfreich, vorab sehen zu können, wie ein solches Schneidebrett final aussehen würde.
+
 ## Hinweis
 
 Dieser Konfigurator wurde mit Unterstützung von KI erstellt.

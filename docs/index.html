@@ -202,7 +202,7 @@ function update(){
  h+=row('Streifen aus der Platte (max.)',r.nMax);
  h+=row('Verwendete Streifen',r.n,'big');
  h+=row('Rohmaß Breite × Tiefe × Dicke',`${fmt(r.rawW)} × ${fmt(r.rawD)} × ${fmt(r.rawT)} cm`);
- h+=row('Fertigmaß nach Abschliff',`${fmt(r.fW)} × ${fmt(r.fD)} × ${fmt(r.fT)} cm`,'big');
+ h+=row('Fertigmaß nach Abschliff',`${fmt(r.fW)} × ${fmt(r.fD)} × ${fmt(r.fT)} cm`,'');
  h+=row('Seitenverhältnis',r.ratio?fmt(r.ratio,3):'–');
  h+=row('Plattenlänge genutzt / Rest',`${fmt(r.used)} / ${fmt(r.rest)} cm`);
  h+=row(`Gewicht (${sp}, ca.)`,`${fmt(r.kg,1)} kg`);
